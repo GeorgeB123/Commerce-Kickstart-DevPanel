@@ -1,0 +1,31 @@
+name: commerce-kickstart
+type: drupal11
+php_version: "8.3"
+webserver_type: nginx-fpm
+docroot: web
+database:
+  type: mariadb
+  version: "10.11"
+
+# Performance settings
+router_http_port: "80"
+router_https_port: "443"
+
+# PHP settings
+php_version: "8.3"
+
+# Additional hostnames
+additional_hostnames: []
+
+# Additional services (uncomment as needed)
+# web_environment:
+#   - ENVIRONMENT=local
+#   - COMMERCE_ENVIRONMENT=development
+
+# Hooks
+hooks:
+  post-start:
+    - exec: "composer install"
+
+# Disable settings management if you want to manage settings.php manually
+disable_settings_management: false

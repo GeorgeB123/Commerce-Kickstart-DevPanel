@@ -27,3 +27,22 @@
 # Ignore .env files as they are personal
 /.env
 
+# DDEV artifacts
+/.ddev/.gitignore
+/.ddev/db_snapshots/
+/.ddev/import-db/
+/.ddev/.ddev-docker-compose-*
+/.ddev/config.*.yaml
+/.ddev/.redis/
+
+# devPanel artifacts
+/.devpanel/salt.txt
+/.devpanel/db.sql.gz
+/.devpanel/files.tgz
+
+# Codespaces/IDE
+/.vscode/settings.json
+
+# Private files directory
+/private/
+

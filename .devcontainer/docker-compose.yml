@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  web:
+    image: mcr.microsoft.com/devcontainers/php:8.3
+    volumes:
+      - ../..:/workspaces:cached
+    command: sleep infinity
+    network_mode: service:db
+    environment:
+      - MYSQL_HOST=127.0.0.1
+      - MYSQL_PORT=3306
+      - MYSQL_DATABASE=drupal
+      - MYSQL_USER=drupal
+      - MYSQL_PASSWORD=drupal
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=drupal
+      - MYSQL_USER=drupal
+      - MYSQL_PASSWORD=drupal
+    ports:
+      - "3306:3306"
+
+  webserver:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ../..:/workspaces:cached
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+    ports:
+      - "8080:80"
+    depends_on:
+      - web
+    network_mode: service:db
+
+volumes:
+  mariadb-data:

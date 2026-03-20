@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+
+# Cache warming utility
+# Loads specified paths to warm the cache
+# Defaults to homepage
+
+URL=${1:-/}
+
+echo "Warming cache for: $URL"
+
+if command -v curl &> /dev/null; then
+    SITE_URL=${DP_HOSTNAME:-localhost}
+    curl -s "http://$SITE_URL$URL" > /dev/null
+    echo "Cache warmed for $URL"
+else
+    echo "curl not available - skipping cache warming"
+fi

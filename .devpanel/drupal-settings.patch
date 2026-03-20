@@ -1,0 +1,11 @@
+--- a/web/sites/default/settings.php
++++ b/web/sites/default/settings.php
+@@ -1,3 +1,9 @@
+ <?php
+
++/**
++ * Load devPanel-specific settings.
++ */
++if (file_exists(__DIR__ . '/../../.devpanel/settings.devpanel.php')) {
++  include __DIR__ . '/../../.devpanel/settings.devpanel.php';
++}

@@ -1,0 +1,9 @@
+hooks:
+  git_hooks:
+    # Triggers when $DP_TOKEN is configured in the git provider.
+    # Requires git provider setup to call the devPanel git hook.
+    push:
+      main:
+        - "composer -n install --no-dev >> /tmp/composer_main.txt"
+      develop:
+        - "composer -n install >> /tmp/composer_develop.txt"

@@ -1,0 +1,42 @@
+#!/bin/bash
+
+## Description: Install Commerce Kickstart via Drush
+## Usage: install-site
+## Example: ddev install-site
+
+cd /var/www/html
+
+echo "Installing Commerce Kickstart..."
+echo ""
+
+# Check if already installed
+if drush status --fields=bootstrap 2>/dev/null | grep -q "Successful"; then
+    echo "WARNING: Site appears to already be installed!"
+    echo ""
+    read -p "Do you want to reinstall? This will delete all data! (yes/no): " -r
+    echo ""
+    if [[ ! $REPLY =~ ^[Yy][Ee][Ss]$ ]]; then
+        echo "Installation cancelled."
+        exit 0
+    fi
+fi
+
+# Run site installation
+drush site-install commerce_kickstart \
+    --db-url=mysql://db:db@db/db \
+    --site-name="Commerce Kickstart Demo" \
+    --account-name=admin \
+    --account-pass=admin \
+    --yes
+
+echo ""
+echo "========================================="
+echo "Installation complete!"
+echo "========================================="
+echo ""
+echo "Admin credentials:"
+echo "  Username: admin"
+echo "  Password: admin"
+echo ""
+echo "Visit your site: https://commerce-kickstart.ddev.site"
+echo ""

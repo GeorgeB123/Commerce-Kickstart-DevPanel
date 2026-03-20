@@ -1,0 +1,39 @@
+{
+  "name": "Commerce Kickstart",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "web",
+  "workspaceFolder": "/workspace",
+
+  "features": {
+    "ghcr.io/devcontainers/features/php:1": {
+      "version": "8.3",
+      "installComposer": true
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "20"
+    }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "xdebug.php-debug",
+        "mblode.drupal-8-twig",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig"
+      ],
+      "settings": {
+        "php.suggest.basic": false,
+        "php.validate.enable": false,
+        "intelephense.environment.phpVersion": "8.3.0"
+      }
+    }
+  },
+
+  "forwardPorts": [8080, 3306],
+
+  "postCreateCommand": "composer install && echo 'Environment ready! Visit the forwarded port to install Drupal.'",
+
+  "remoteUser": "vscode"
+}

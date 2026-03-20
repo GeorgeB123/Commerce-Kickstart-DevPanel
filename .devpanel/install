@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+
+echo "Commerce Kickstart installation script"
+echo ""
+echo "This environment is configured for manual installation."
+echo "Visit your site URL and run through the Drupal installer."
+echo "Select 'Commerce Kickstart' as the installation profile."
+echo ""
